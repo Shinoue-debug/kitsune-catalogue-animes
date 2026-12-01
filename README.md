@@ -2,6 +2,11 @@
 
 Application React permettant de découvrir des animes, de les rechercher par titre ou par genre, de consulter leurs fiches détaillées avec aperçu vidéo officiel dans une modale accessible, et de gérer ses favoris.
 
+## Liens
+
+- **Site hébergé** : https://kitsune-catalogue-animes.vercel.app/
+- **Code source** : https://github.com/Shinoue-debug/kitsune-catalogue-animes
+
 ## Installation et lancement
 
 Prérequis : Node.js 20+ (ou Bun 1.1+).
