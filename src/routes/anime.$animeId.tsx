@@ -322,6 +322,11 @@ function AnimeDetailPage(): ReactElement {
             onOpenChange={setTrailerOpen}
             animeTitle={data.title}
             trailer={data.trailer}
+            posterImage={
+              data.bannerImage !== null && data.bannerImage.trim().length > 0
+                ? data.bannerImage
+                : data.coverImage
+            }
           />
         </>
       )}

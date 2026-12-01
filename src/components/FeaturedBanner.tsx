@@ -128,6 +128,7 @@ export function FeaturedBanner({
         onOpenChange={setTrailerOpen}
         animeTitle={anime.title}
         trailer={anime.trailer}
+        posterImage={preferredBg}
       />
     </>
   );

@@ -413,3 +413,32 @@ export function getTrailerEmbedUrl(trailer: Anime["trailer"]): string | null {
   }
   return null;
 }
+
+export function getTrailerThumbnailUrl(trailer: Anime["trailer"]): string | null {
+  if (trailer === null || trailer.site.trim().toLowerCase() !== "youtube") {
+    return null;
+  }
+  const id = trailer.id.trim();
+  if (id.length === 0) {
+    return null;
+  }
+  return `https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+}
+
+export function getTrailerWatchUrl(trailer: Anime["trailer"]): string | null {
+  if (trailer === null) {
+    return null;
+  }
+  const id = trailer.id.trim();
+  if (id.length === 0) {
+    return null;
+  }
+  const site = trailer.site.trim().toLowerCase();
+  if (site === "youtube") {
+    return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+  }
+  if (site === "dailymotion") {
+    return `https://www.dailymotion.com/video/${encodeURIComponent(id)}`;
+  }
+  return null;
+}
