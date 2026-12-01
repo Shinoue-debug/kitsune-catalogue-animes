@@ -38,4 +38,11 @@ describe("Catalogue local et filtrage d'animes", () => {
     expect(getTrailerEmbedUrl(null)).toBeNull();
     expect(getTrailerEmbedUrl({ id: "abc", site: "autre" })).toBeNull();
   });
+
+  it("nettoie les espaces autour des métadonnées de bande-annonce", () => {
+    expect(getTrailerEmbedUrl({ id: "LHtdKWJdif4\t", site: "youtube " })).toBe(
+      "https://www.youtube-nocookie.com/embed/LHtdKWJdif4?autoplay=1&rel=0",
+    );
+    expect(getTrailerEmbedUrl({ id: " \t ", site: "youtube" })).toBeNull();
+  });
 });

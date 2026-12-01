@@ -400,12 +400,16 @@ export function getTrailerEmbedUrl(trailer: Anime["trailer"]): string | null {
   if (trailer === null) {
     return null;
   }
-  const site = trailer.site.toLowerCase();
+  const id = trailer.id.trim();
+  if (id.length === 0) {
+    return null;
+  }
+  const site = trailer.site.trim().toLowerCase();
   if (site === "youtube") {
-    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.id)}?autoplay=1&rel=0`;
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
   }
   if (site === "dailymotion") {
-    return `https://www.dailymotion.com/embed/video/${encodeURIComponent(trailer.id)}`;
+    return `https://www.dailymotion.com/embed/video/${encodeURIComponent(id)}`;
   }
   return null;
 }
